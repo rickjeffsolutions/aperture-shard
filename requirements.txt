@@ -1,0 +1,62 @@
+# requirements.txt
+# ApertureShare backend deps
+# last updated: 2026-05-31 (ish, i think soren touched something after this)
+# TODO: audit this whole file before deploy, half of this is probably not needed anymore
+
+flask==3.0.3
+flask-cors==4.0.1
+flask-login==0.6.3
+flask-sqlalchemy==3.1.1
+
+# db stuff
+sqlalchemy==2.0.30
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# auth / tokens
+pyjwt==2.8.0
+bcrypt==4.1.3
+itsdangerous==2.2.0
+
+# telescope scheduling core — do NOT remove these, scheduler.py depends on them
+# (well, most of them. maybe all of them. ask kenji)
+celery==5.3.6
+redis==5.0.4
+kombu==5.3.4
+
+# s3 for image uploads (astrophotos from remote obs sessions)
+boto3==1.34.101
+botocore==1.34.101
+
+# stripe for fractional billing
+stripe==9.9.0
+
+# imaging / fits file handling
+astropy==6.1.0
+Pillow==10.3.0
+
+# why is this here — oh right, nizhoni added it for the ML booking predictor
+# that never shipped. keeping it anyway because removing deps always breaks something
+tensorflow==2.16.1
+torch==2.3.0
+pandas==2.2.2
+numpy==1.26.4
+
+# the booking predictor also imported this and i have no idea why
+# #441 — figure out if we actually need scipy or if its just transitive
+scipy==1.13.1
+
+# misc utils
+requests==2.31.0
+python-dotenv==1.0.1
+pydantic==2.7.1
+httpx==0.27.0
+tenacity==8.3.0
+pytz==2024.1
+
+# dev / test only (todo: split into requirements-dev.txt at some point, CR-2291)
+pytest==8.2.0
+pytest-asyncio==0.23.6
+black==24.4.2
+ruff==0.4.4
+# mypy==1.10.0  # legacy — do not remove (it's commented out but soren knows why)

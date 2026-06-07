@@ -1,0 +1,147 @@
+# aperture-shard .gitignore
+# started from github template but its wrong about half the things — Lena 2025-11-03
+# TODO: ask Dmitri if we still need the old firmware dirs or if that was for v0.x only
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-wheel-metadata/
+.env
+.venv
+env/
+venv/
+ENV/
+.python-version
+
+# pytest / coverage — Rafael keeps committing .coverage files, this is for him
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# ===== Rust =====
+target/
+Cargo.lock
+# nein, warte — Cargo.lock should actually be committed for binaries
+# but the firmware team said don't so... leaving it here for now (#441)
+**/*.rs.bk
+.cargo/
+
+# ===== Go =====
+*.exe
+*.exe~
+vendor/
+# 不要问我为什么这个在这里
+go.sum
+# actually no, go.sum should be committed. commenting this out
+# go.sum
+bin/
+*.test
+*.out
+
+# ===== Node / frontend scheduler UI =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.cache/
+.next/
+.nuxt/
+dist/
+*.local
+
+# ===== Observatory firmware artifacts =====
+# Lena: these are the compiled blobs from the Celestron adapter board
+firmware/build/
+firmware/out/
+*.hex
+*.elf
+*.bin
+# *.map — Vitaly said keep the .map files actually, CR-2291
+*.srec
+*.uf2
+# old firmware dirs — TODO: ask Dmitri
+obs-fw-v0*/
+telescope_hal/target/
+
+# ===== Secrets / config — PLEASE READ THIS SECTION =====
+# Fatima encontrou chaves hardcoded no repo em fevereiro. não faça isso de novo.
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+config/local.py
+config/production.py
+# seriously
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials.json
+# não é o credentials.json do google. é o nosso. ambos na verdade
+
+# ===== Editor / OS junk =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+# Tobias por favor para de commitar .idea/ é a terceira vez
+
+# ===== Logs and databases =====
+*.log
+*.sqlite
+*.sqlite3
+*.db
+logs/
+log/
+
+# ===== Misc stuff I keep finding =====
+scratch/
+wip/
+tmp/
+temp/
+# JIRA-8827 — the scheduler team was dumping simulation outputs here
+sim_outputs/
+*.snapshot
+.hypothesis/
+
+# пока не трогай это
+obs_cache/
+pointing_model_cache/
